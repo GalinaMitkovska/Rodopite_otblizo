@@ -12,7 +12,7 @@
         </div>
     {% endif %}
 
-    <a href="{% url 'profile-edit' %}" class="btn btn-primary">Редактирай профила</a>
+    <a href="{% url 'edit' %}" class="btn btn-primary">Редактирай профила</a>
 
     <h2 class="mt-4">Любими забележителности</h2>
     {% if profile.favorite_destinations.all %}

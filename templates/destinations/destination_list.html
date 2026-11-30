@@ -1,10 +1,17 @@
 
 {% extends 'base.html' %}
+{% load destination_filters %}
+{% load destination_tags %}
 
 {% block title %}Забележителности - Родопите отблизо{% endblock %}
 
 {% block content %}
 
+    {% destination_count as total_destinations %}
+
+<p class="text-muted">
+    Общо забележителности: {{ total_destinations }}
+</p>
 <div class="row mb-4">
     <div class="col-md-8">
         <h1 class="fw-bold text-success">🏔️ Забележителности в Родопите</h1>
@@ -106,7 +113,7 @@
                     </p>
 
                     <p class="card-text">
-                        {{ destination.description|truncatechars:90 }}
+                        {{ destination.description|truncate_description:90 }}
                     </p>
                 </div>
 
