@@ -1,5 +1,7 @@
-
+from django.contrib import messages
+from django.shortcuts import redirect
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import (
     CreateView,
@@ -58,7 +60,6 @@ class DestinationDetailView(DetailView):
     template_name = 'destinations/destination_detail.html'
     context_object_name = 'destination'
 
-
 class DestinationCreateView(LoginRequiredMixin, CreateView):
     model = Destination
     form_class = DestinationForm
@@ -66,6 +67,12 @@ class DestinationCreateView(LoginRequiredMixin, CreateView):
     success_url = reverse_lazy('destination-list')
 
     def form_valid(self, form):
+        if not self.request.user.has_perm('destinations.add_destination'):
+            return self.render_to_response(
+                self.get_context_data(form=form),
+                status=403
+            )
+
         form.instance.author = self.request.user
         return super().form_valid(form)
 
