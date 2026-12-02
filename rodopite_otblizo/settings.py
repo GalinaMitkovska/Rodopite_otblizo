@@ -1,3 +1,4 @@
+
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -5,18 +6,34 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env')
 
+
+
 SECRET_KEY = os.environ.get(
     'SECRET_KEY',
-    'django-insecure-cwn9v=mq@2%_3z3sinxm%o5h5l89r)78w2a3u7bbo-g_)a=324',
+    'django-insecure-local-development-key',
 )
 
 DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
 
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+    for host in os.environ.get(
+        'ALLOWED_HOSTS',
+        'localhost,127.0.0.1'
+    ).split(',')
     if host.strip()
 ]
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get(
+        'CSRF_TRUSTED_ORIGINS',
+        ''
+    ).split(',')
+    if origin.strip()
+]
+
+
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -33,6 +50,8 @@ INSTALLED_APPS = [
     'community',
 ]
 
+
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
@@ -44,7 +63,10 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+
 ROOT_URLCONF = 'rodopite_otblizo.urls'
+
+
 
 TEMPLATES = [
     {
@@ -61,7 +83,9 @@ TEMPLATES = [
     },
 ]
 
+
 WSGI_APPLICATION = 'rodopite_otblizo.wsgi.application'
+
 
 if os.environ.get('DB_ENGINE') == 'django.db.backends.postgresql':
     DATABASES = {
@@ -82,6 +106,9 @@ else:
         }
     }
 
+
+
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -97,16 +124,18 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+
+
 LANGUAGE_CODE = 'bg'
-
 TIME_ZONE = 'Europe/Sofia'
-
 USE_I18N = True
-
 USE_TZ = True
+
+
 
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 STORAGES = {
     'default': {
         'BACKEND': 'django.core.files.storage.FileSystemStorage',
@@ -116,18 +145,17 @@ STORAGES = {
     },
 }
 
+
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
+
+
 DEFAULT_FROM_EMAIL = 'noreply@rodopite-otblizo.bg'
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
-# Celery configuration
+
 
 CELERY_BROKER_URL = os.environ.get(
     'CELERY_BROKER_URL',
@@ -149,13 +177,19 @@ CELERY_TASK_SERIALIZER = 'json'
 CELERY_RESULT_SERIALIZER = 'json'
 CELERY_TIMEZONE = TIME_ZONE
 
+
+
 REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticatedOrReadOnly',
     ],
 }
 
+
+
 AUTH_USER_MODEL = 'accounts.AppUser'
+
+
 
 LOGIN_URL = '/accounts/login/'
 LOGIN_REDIRECT_URL = '/'
